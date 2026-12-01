@@ -43,7 +43,7 @@ A workflow keeps questions by id, so renaming a question is safe. Screens and co
 
 - `max_credits` per run (up to 50,000): the run stops there, keeps what it wrote, and ends `failed` with `BUDGET_REACHED`. Set it ≈ 1.5× the estimate. Each step is held to what is left less the price of the steps after it, so an early fill cannot spend a later step's share.
 - **Estimate first, always**: `run_workflow` or `ask_questions` with `estimate_only: true` (read scope only). It answers the answers it would ask, those already current (free), and the credits.
-- **Arithmetic**: 8.66 credits per answer, 1 credit = $0.01. Ceiling per run = Σ over fill steps of (limit × questions) × 8.66. Per month = per run × runs (≈22 weekdays, ≈30 daily, ≈4.3 weekly, 1 monthly).
+- **Arithmetic**: 8.66 credits per answer; quote credits, and dollars only at the account's own rate (developers.pointset.tech/pricing.md for API plans). Ceiling per run = Σ over fill steps of (limit × questions) × 8.66. Per month = per run × runs (≈22 weekdays, ≈30 daily, ≈4.3 weekly, 1 monthly).
 - **Worst case vs likely.** With `refresh: "stale"` and a `max_age_days` longer than the cadence, most runs re-ask only what aged out or what an event staled. Show the worst case as the commitment and the likely case as context, never the reverse.
 - **Cheaper by design**: a smaller top N; cheap gates before deep questions; fewer daily questions and the rest weekly (two workflows); `max_age_days` matched to how fast the view changes. Do not split a run to slip under a budget refusal: report it.
 - The first run of a new strategy costs the most (nothing is on file); say "first run" and "rerun" separately.
