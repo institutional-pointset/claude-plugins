@@ -22,7 +22,7 @@ Call `list_objects` (any kind) once.
 
 ## 1. Ask only what matters
 
-Ask in one message, with a sensible default for each, and skip what the user already said:
+Ask in one message, with a sensible default for each, and skip what the user already said. If they gave enough to build (a thesis and a universe), do not ask: build with defaults and say which you took. A missing budget is not a reason to stop: the estimate is the answer, and the cap defaults to 1.5× it.
 
 1. **Thesis**: what they look for and why, in their words.
 2. **Universe**: market(s), size/liquidity floor, or a list of holdings.
@@ -33,10 +33,12 @@ Do not ask about feature ids, scales or step tools; decide those yourself and sh
 
 ## 2. Shortcut or by hand
 
-**Shortcut, when the ask is one score → gates → a few deep questions on one track:**
-`build_strategy` with `description` (and `universe`). It may answer `asking` with clarifying `questions`: relay them, then call again with `strategy_id` + `answers` (null takes the suggestion) or `instruction` to change the draft. Drafting is free. When `state` is `draft`, show the brief, the recipe and the **estimate of the first run and of a rerun** (the first run can be large). On approval, `save_strategy` (needs save and run). It returns every part and a `workflow_id`. Then go to step 8.
+**Shortcut, when the user describes a thesis in words and wants PointSet to design it** (one score → gates → a few deep questions on one track):
+`build_strategy` with `description` (and `universe`). It may answer `asking` with clarifying `questions`. Answer yourself what the user already said and the measure choices (`null` takes the suggestion); relay only a question that changes what they get or pay, and then still show the draft with the suggestion. Call again with `strategy_id` + `answers` or `instruction` to change the draft.
 
-**By hand, when tracks differ per score, the universe is a fixed list, or the user wants control.** Steps 3–7.
+A builder strategy on a plan that counts screen runs (the builder says "N runs of a screen a month") runs only that many times a month. If the user's cadence needs more (a weekday schedule is ≈22), build by hand instead: a hand-built workflow is limited by credits only. Say so in one line. Drafting is free. When `state` is `draft`, show the brief, the recipe and the **estimate of the first run and of a rerun** (the first run can be large). On approval, `save_strategy` (needs save and run). It returns every part and a `workflow_id`. Then go to step 8.
+
+**By hand, when the user already named the parts** (the measures, the top N, the questions and their answer types, the cadence), **when tracks differ per score, the universe is a fixed list, or the builder's run count is below the cadence.** Steps 3–7. Mention the builder in one line when it would have fit.
 
 ## 3. Universe
 
@@ -73,13 +75,15 @@ A **gate** is the next stage's screen cutting on a question's `levels`. Gate lev
 
 **Memories** steer answers: `save_memory` with `kind: "belief"` and `scope: {"company": "..."}` binds an analyst's thesis verbatim to one company; `scope: "firm"` reaches every answer (house view, answer language).
 
-Send `preview: true` before every save and show what would change; save when the user agrees. Use `get_object` to read a part back.
+Send `preview: true` before every save to catch refusals. Saving is free and can be archived: when the user asked you to build it, save after a clean preview without asking again; when they only asked for a plan, show the previews and save on their yes. Spending is different: a run or an armed schedule always needs an explicit yes on the amount (step 8). Use `get_object` to read a part back.
 
 ## 7. Workflow
 
 `list_step_tools` shows the step tools and their arguments. Typical: per stage `fill_screen` (asks the stage's questions of the screen's top names, `refresh: "stale"` when recurring) then `read_screen` on the gate screen.
 
-`save_workflow` with `steps`, `max_credits` and an optional `schedule` (shape per the tool schema, e.g. `{"every":"week","on":"monday","at":"06:00","timezone":"America/New_York"}`; always pass a `timezone`, e.g. `America/Sao_Paulo`). `schedule: null` clears it. Preview first: it returns the estimate. Set `max_credits` ≈ **1.5× the estimate**. `WORKFLOW_REFUSED "needs about N"` means the cap is below the estimate or a screen is unknown: fix and resave. A schedule needs the run scope.
+Give each `fill_screen` a `limit` equal to the screen's top N: without one the estimate prices the top 100.
+
+`save_workflow` with `steps`, `max_credits` and an optional `schedule`: `every` is `day`, `weekday`, `week` (with `on`) or `month`, plus `at` and a `timezone` (UTC when left out, so always name it), e.g. `{"every":"weekday","at":"06:30","timezone":"America/Sao_Paulo"}`. `schedule: null` clears it. A schedule spends on its own, so it is armed only after the yes in step 8: preview the workflow **with** the schedule (it checks it and returns the estimate), save it **without** one, and arm it with `save_workflow` `id` + `schedule` once the user agrees to the monthly amount. Set `max_credits` ≈ **1.5× the estimate**. `WORKFLOW_REFUSED "needs about N"` means the cap is below the estimate or a screen is unknown: fix and resave. A schedule needs the run scope.
 
 ## 8. Money: estimate before every start
 
@@ -87,7 +91,7 @@ Always call `run_workflow` (or `ask_questions`) with `estimate_only: true` first
 
 - Price: **8.66 credits per answer** (1 credit = $0.01), so one question on one company ≈ $0.087. The estimate is the ceiling; answers already current cost nothing.
 - Show **cost per run and per month** before arming any schedule: per month = per run × runs (≈22 for weekdays, ≈30 daily, ≈4.3 weekly). A full daily scan gets expensive: e.g. top 60 × 3 questions ≈ 1,559 credits ≈ $15.60/run, ≈ $343/month on weekdays.
-- Get an explicit yes on the amount before starting or scheduling.
+- Get an explicit yes on the amount before starting or scheduling. When the user said to stop before running, end here: list what was saved (names and ids), the cost per run and per month, and the one step left (arm the schedule, or run now).
 
 ## 9. Run and follow
 
