@@ -21,11 +21,11 @@ Design rules, in one breath: **numbers first, judgement second** (free scores na
 Call `list_objects` (any kind) once.
 
 - **Tools missing, or `API_KEY_MISSING` / `API_TOKEN_INVALID`**: the key is not set. Tell the user to create one and restart their agent (Claude Code, or Codex and then `/new`):
-  1. Create a key (steps: developers.pointset.tech/docs/quickstart; console at platform.pointset.tech; on a firm workspace, **Settings → API keys**). Turn on **Can save** to save parts and **Can run** to run them (optionally a monthly budget). Scopes cannot be changed later; make a new key instead.
+  1. Create a key (steps: developers.pointset.tech/docs/quickstart; console at platform.pointset.tech; on a firm workspace, which is a workspace in the PointSet app for a whole firm, **Settings → API keys**). Turn on **Can save** to save parts and **Can run** to run them. Scopes cannot be changed later; make a new key instead.
   2. `export POINTSET_API_KEY=pst_...` in the shell that launches Claude Code or Codex (or a secrets manager). Never paste the key into the chat or a file in a repo.
-- **In the Claude app or ChatGPT** the tools come from the PointSet connector (sign-in). Until sign-in can save and run, it reads, prices and reads answers only: build the plan and the estimate, and say that saving and running need a key in Claude Code, Codex or the API.
-- **`SCOPE_MISSING`**: the error names the switch to turn on. Read-only keys and a sign-in (OAuth: a Claude or ChatGPT connector, `codex mcp login`) can read, price (`estimate_only`) and read answers, but not save or run.
-- **`NOT_SUPPORTED` on a start**: PointSet API plans (Free/Builder/Team) save and estimate; runs need a firm workspace with credits (contact@pointset.tech). Finish the build and the estimate anyway.
+- **With a sign-in** (the PointSet connector in the Claude app or ChatGPT, `/mcp` in Claude Code, `codex mcp add` in Codex) the tools save and run only if the user turned on **Can save** and **Can run** on the sign-in page; signing in again changes it. `get_account` says what this key or sign-in may do and the credits left, free.
+- **`SCOPE_MISSING`**: the error names the switch to turn on: on the sign-in page for a sign-in, on a new key for a key. Until then, read, price (`estimate_only`) and read answers.
+- **`BUDGET_EXCEEDED` on a start**: the account's credits cannot cover it. A PointSet API account runs on its plan's credits (Free has 200 trial credits, once); the refusal says what is left. Finish the build and the estimate, then offer a smaller run.
 
 ## 1. Ask only what matters
 
@@ -126,7 +126,7 @@ Give each `fill_screen` a `limit` equal to the screen's top N: without one the e
 
 Always call `run_workflow` (or `ask_questions`) with `estimate_only: true` first; it needs only the read scope.
 
-- Price: **8.66 credits per answer** (1 credit = $0.01), so one question on one company ≈ $0.087. The estimate is the ceiling; answers already current cost nothing.
+- Price: **8.66 credits per answer** (one question on one company). On a PointSet API plan the credits come with the plan and nothing is billed on top; what a credit buys per plan is at developers.pointset.tech/pricing.md. A firm workspace has its own rate. The estimate is the ceiling; answers already current cost nothing.
 - Show **cost per run and per month** before arming any schedule: per month = per run × runs (≈22 for weekdays, ≈30 daily, ≈4.3 weekly). A full daily scan gets expensive: e.g. top 60 × 3 questions ≈ 1,559 credits ≈ $15.60/run, ≈ $343/month on weekdays.
 - Cut cost by design, not by splitting runs: smaller top N, gates before deep questions, `max_age_days` that matches how fast a view changes.
 - Get an explicit yes on the amount before starting or scheduling. When the user said to stop before running, end here: list what was saved (names and ids), the cost per run and per month, and the one step left (arm the schedule, or run now).
