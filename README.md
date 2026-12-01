@@ -8,7 +8,7 @@ Nothing in PointSet can place an order, connect to a broker or move money. Answe
 
 The `pointset` plugin bundles:
 
-- **The PointSet MCP server**, preconfigured (`https://app.pointset.tech/api/v1/blocks/mcp`, key from `POINTSET_API_KEY`).
+- **The PointSet MCP server**, preconfigured (`https://app.pointset.tech/api/v1/blocks/mcp`, key from `POINTSET_API_KEY`; set `POINTSET_MCP_URL` for another environment).
 - **The `build-strategy` skill**: thesis → universe → features (`search_features`) → composite scores and screens → questions with levels → gates → workflow with a schedule → estimate → run → follow (`get_run`) → cited answers (`read_answers`). It offers PointSet's strategy builder (`build_strategy` + `save_strategy`) as a shortcut when the ask fits one track.
 - **The `/pointset:build-strategy` command**, the entry point.
 

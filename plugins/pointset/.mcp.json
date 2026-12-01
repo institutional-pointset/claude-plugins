@@ -2,7 +2,7 @@
   "mcpServers": {
     "pointset": {
       "type": "http",
-      "url": "https://app.pointset.tech/api/v1/blocks/mcp",
+      "url": "${POINTSET_MCP_URL:-https://app.pointset.tech/api/v1/blocks/mcp}",
       "headers": {
         "Authorization": "Bearer ${POINTSET_API_KEY:-}"
       }
