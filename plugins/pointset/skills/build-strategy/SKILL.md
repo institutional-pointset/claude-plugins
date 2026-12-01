@@ -13,11 +13,11 @@ Nothing in PointSet can place an order, connect to a broker or move money. Answe
 
 Call `list_objects` (any kind) once.
 
-- **Tools missing, or `API_KEY_MISSING` / `API_TOKEN_INVALID`**: the key is not set. Tell the user to create one and restart Claude Code:
+- **Tools missing, or `API_KEY_MISSING` / `API_TOKEN_INVALID`**: the key is not set. Tell the user to create one and restart their agent (Claude Code, or Codex and then `/new`):
   1. Create a key (steps: developers.pointset.tech/docs/quickstart; console at platform.pointset.tech; on a firm workspace, **Settings → API keys**). Turn on **Can save** to save parts and **Can run** to run them (optionally a monthly budget). Scopes cannot be changed later; make a new key instead.
-  2. `export POINTSET_API_KEY=pst_...` in the shell that launches Claude Code (or a secrets manager). Never paste the key into the chat or a file in a repo.
-- **In the Claude app** the tools come from the PointSet connector (sign-in). Until sign-in can save and run, it reads, prices and reads answers only: build the plan and the estimate, and say that saving and running need a key in Claude Code or the API.
-- **`SCOPE_MISSING`**: the error names the switch to turn on. Read-only keys and a Claude sign-in (OAuth) can read, price (`estimate_only`) and read answers, but not save or run.
+  2. `export POINTSET_API_KEY=pst_...` in the shell that launches Claude Code or Codex (or a secrets manager). Never paste the key into the chat or a file in a repo.
+- **In the Claude app or ChatGPT** the tools come from the PointSet connector (sign-in). Until sign-in can save and run, it reads, prices and reads answers only: build the plan and the estimate, and say that saving and running need a key in Claude Code, Codex or the API.
+- **`SCOPE_MISSING`**: the error names the switch to turn on. Read-only keys and a sign-in (OAuth: a Claude or ChatGPT connector, `codex mcp login`) can read, price (`estimate_only`) and read answers, but not save or run.
 - **`NOT_SUPPORTED` on a start**: PointSet API plans (Free/Builder/Team) save and estimate; runs need a firm workspace with credits (contact@pointset.tech). Finish the build and the estimate anyway.
 
 ## 1. Ask only what matters

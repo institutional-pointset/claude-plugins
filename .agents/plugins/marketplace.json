@@ -1,0 +1,20 @@
+{
+  "name": "pointset",
+  "interface": {
+    "displayName": "PointSet"
+  },
+  "plugins": [
+    {
+      "name": "pointset",
+      "source": {
+        "source": "local",
+        "path": "./plugins/pointset"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
