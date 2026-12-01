@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "pointset": {
+      "type": "http",
+      "url": "https://app.pointset.tech/api/v1/blocks/mcp",
+      "bearer_token_env_var": "POINTSET_API_KEY"
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "name": "pointset",
+  "version": "0.1.0",
+  "description": "Build, price, run and read PointSet research strategies over US and Brazilian equities, with the PointSet MCP server preconfigured.",
+  "author": {
+    "name": "PointSet",
+    "url": "https://pointset.tech"
+  },
+  "homepage": "https://developers.pointset.tech",
+  "repository": "https://github.com/institutional-pointset/claude-plugins",
+  "keywords": ["pointset", "equities", "research", "strategy", "screens", "mcp"],
+  "skills": "./skills/",
+  "mcpServers": "./.codex-mcp.json",
+  "interface": {
+    "displayName": "PointSet",
+    "shortDescription": "Turn a thesis into a research strategy that runs",
+    "longDescription": "Build a universe, quant scores, a funnel of screens, questions with levels, gates and a scheduled workflow over US and Brazilian (B3) equities, priced before every run, with every answer cited. Nothing in PointSet can place an order or move money.",
+    "developerName": "PointSet",
+    "category": "Productivity",
+    "capabilities": ["Interactive", "Write"],
+    "websiteURL": "https://developers.pointset.tech",
+    "privacyPolicyURL": "https://developers.pointset.tech/privacy/",
+    "termsOfServiceURL": "https://developers.pointset.tech/api-terms/",
+    "defaultPrompt": [
+      "Build a weekly strategy that checks my holdings against my thesis, and price it before it runs"
+    ]
+  }
+}
