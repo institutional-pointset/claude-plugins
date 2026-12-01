@@ -16,7 +16,7 @@ Goal: every weekday morning, surface a short list of names the market is not wat
 4. **Screens** (same universe each time):
    - `Scan: top 60`: `rank_by` the score, `top: {"n": 60}`.
    - `Scan: survivors`: same cuts and rank, plus `where` "Off the obvious" `levels: ["Somewhat","Off the radar"]` and "Regulatory exposure" `levels: ["No"]`, both `keep_null: true`; `sort_by` the score or market cap.
-5. **Workflow**: `fill_screen` on `Scan: top 60` with the three questions, `refresh: "stale"`, `limit: 60` → `read_screen` on `Scan: survivors`. Schedule weekdays 06:30 in the user's timezone (e.g. `America/Sao_Paulo`).
+5. **Workflow**: `fill_screen` on `Scan: top 60` with the three questions, `refresh: "stale"`, `limit: 60` → `read_screen` on `Scan: survivors`. Schedule `{"every":"weekday","at":"06:30","timezone":"America/Sao_Paulo"}`, armed only after the user agrees to the monthly cost.
 6. **Cost**: worst case 60 × 3 × 8.66 ≈ 1,559 credits ≈ $15.60/run, ≈ $343/month on 22 weekdays (less when answers are still current). Show this; offer a smaller top N or fewer daily questions. `max_credits` ≈ 1.5 × estimate.
 7. **Read**: `read_answers` on the survivors with `reasons` and `sources`; flag any `uncited` answer.
 
@@ -38,4 +38,4 @@ Goal: every week, check each holding against its analyst's thesis, and say what 
 
 ## When to use the strategy builder instead
 
-`build_strategy` fits pattern A-like asks with one score, a gate or two, and a few deep questions. It does not fit pattern B (fixed list, per-company memories) or funnels whose tracks use different scores: build those by hand.
+`build_strategy` fits pattern A-like asks described as a thesis in words, with one score, a gate or two, and a few deep questions. It does not fit pattern B (fixed list, per-company memories), funnels whose tracks use different scores, asks that already name every part, or a cadence above the plan's screen runs a month: build those by hand.
