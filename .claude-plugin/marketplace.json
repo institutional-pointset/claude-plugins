@@ -1,0 +1,20 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "pointset",
+  "owner": {
+    "name": "PointSet",
+    "url": "https://pointset.tech"
+  },
+  "metadata": {
+    "description": "PointSet plugins for Claude Code: equity research strategies over US and Brazilian equities."
+  },
+  "plugins": [
+    {
+      "name": "pointset",
+      "source": "./plugins/pointset",
+      "description": "Build, price, run and read PointSet research strategies: universe, scores, funnel screens, questions with levels, gates and scheduled workflows, with cited answers.",
+      "category": "productivity",
+      "tags": ["finance", "equities", "research", "mcp"]
+    }
+  ]
+}

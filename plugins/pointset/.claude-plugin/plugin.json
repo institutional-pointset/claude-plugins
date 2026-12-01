@@ -1,0 +1,21 @@
+{
+  "name": "pointset",
+  "displayName": "PointSet",
+  "version": "0.1.0",
+  "description": "Build, price, run and read PointSet research strategies over US and Brazilian equities, with the PointSet MCP server preconfigured.",
+  "author": {
+    "name": "PointSet",
+    "url": "https://pointset.tech"
+  },
+  "homepage": "https://developers.pointset.tech",
+  "repository": "https://github.com/institutional-pointset/claude-plugins",
+  "keywords": [
+    "pointset",
+    "equities",
+    "research",
+    "strategy",
+    "screens",
+    "mcp"
+  ],
+  "privacyPolicyUrl": "https://developers.pointset.tech/privacy/"
+}
