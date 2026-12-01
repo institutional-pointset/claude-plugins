@@ -8,7 +8,7 @@ Nothing in PointSet can place an order, connect to a broker or move money. Answe
 
 The `pointset` plugin bundles:
 
-- **The PointSet MCP server**, preconfigured (`https://app.pointset.tech/api/v1/blocks/mcp`, key from `POINTSET_API_KEY`; in Claude Code, set `POINTSET_MCP_URL` for another environment).
+- **The PointSet MCP server**, preconfigured (`https://app.pointset.tech/api/v1/blocks/mcp`, key from `POINTSET_API_KEY`; in Claude Code, set `POINTSET_MCP_URL` for another environment; in Codex, see below).
 - **The `build-strategy` skill**: thesis → universe → features (`search_features`) → composite scores and screens → questions with levels → gates → workflow with a schedule → estimate → run → follow (`get_run`) → cited answers (`read_answers`). It offers PointSet's strategy builder (`build_strategy` + `save_strategy`) as a shortcut when the ask fits one track.
 - **The `/pointset:build-strategy` command**, the entry point.
 
@@ -31,6 +31,12 @@ codex plugin marketplace add institutional-pointset/claude-plugins && codex plug
 ```
 
 Set your key (below), restart Codex and start a new thread (`/new`). There is no slash command in Codex: ask in plain words ("build a weekly strategy that checks my holdings against my thesis") and Codex picks the `pointset:build-strategy` skill. Codex may ask before a tool call that saves or runs: approve it, or the skill stops at the estimate.
+
+Another environment: Codex does not expand variables in a plugin's MCP config, so `POINTSET_MCP_URL` does nothing there. Add your own `pointset` entry instead; it takes the plugin's place (`codex mcp list` shows which URL is live), and `codex mcp remove pointset` goes back to the plugin's:
+
+```bash
+codex mcp add pointset --url <mcp-url> --bearer-token-env-var POINTSET_API_KEY
+```
 
 Without the plugin, connect the MCP server alone with `codex mcp add pointset --url https://app.pointset.tech/api/v1/blocks/mcp --bearer-token-env-var POINTSET_API_KEY`. A sign-in (`codex mcp login pointset`) only reads and prices; saving and running need the key.
 
