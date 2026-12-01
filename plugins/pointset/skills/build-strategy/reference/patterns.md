@@ -1,4 +1,4 @@
-# Two worked funnels
+# Worked funnels
 
 Generic shapes that work in production. Adapt names, sizes and questions to the user's thesis; look up every feature id with `search_features` first.
 
@@ -36,6 +36,39 @@ Goal: every week, check each holding against its analyst's thesis, and say what 
 6. **Cost**: 20 × 4 × 8.66 ≈ 693 credits ≈ $6.93/run, ≈ $30/month weekly.
 7. **Read**: `read_answers` `as_of` last week's date and again now; show per company the old and new "Thesis status" and "What changed", with sources. Prefer PointSet's own filing-derived figures; flag vendor figures; flag `uncited` answers.
 
+## C. Multi-track small-cap funnel (gates, deep questions, routes)
+
+Goal: every Monday, a shortlist of under-$1B US names the market mispriced, found along several kinds of opportunity, each judged and cited.
+
+1. **Universe**: `US` rule, market cap max 1,000,000,000 and a liquidity floor (about two thousand names).
+2. **Tracks**: one composite per kind of opportunity, each ranked against the track's own population or the sector, for example:
+   - *Cash-backed*: net cash to market cap (weight 2), free-cash-flow yield (1).
+   - *Quality on sale*: gross margin and return on capital, a multiple against its own history (negative weight).
+   - *Cheap on assets*: book to price, EV/EBITDA against its own range (negative weight).
+   One screen per track on the same universe, `rank_by` its composite, `top: {"n": 50}`.
+3. **Gates** (cheap, `levels` or `yes_no`, asked of every track's top 50): "Within the mandate" (`yes_no`: a business the team can underwrite), "Cause of the discount" (`Structural` → `Unclear` → `Temporary`). Per track a gate screen: the track's cuts plus `where` keeping "Yes" and `Temporary`/`Unclear`, both `keep_null: true`.
+4. **Deep questions** on the gate survivors only: "Franchise strength" (`levels`), "Catalyst" (`levels`), "Route to value" (`categories`: a sale, a buyback, a spin-off, an operational fix, none), with `builds_on` "Cause of the discount".
+5. **Conviction**: a composite of the deep answers (`scale: "none"`, franchise and catalyst weighted most); a final screen per track ranked by it.
+6. **Workflow**: per track `fill_screen` gates (`limit: 50`) → `fill_screen` deep questions on the gate screen → `read_screen` the final screen; or merge the tracks into one list first (workflows.md, "One merged list"). Top N per route: one `read_screen` per route label. Weekly, Monday 06:30 in the user's timezone. Answers in the user's language via a firm memory.
+7. **Cost**: first run, 3 tracks × 50 × 2 gates ≈ 2,598 credits, plus deep questions on, say, 30 survivors × 3 ≈ 779: ≈ 3,377 credits ≈ $33.77. Reruns with `max_age_days: 30` on the gates and 7 on the deep questions cost far less; show the worst case per month (≈ 4.3 × the first run) beside it.
+8. **Check**: the calibration names' track ranks, each gate's spread (a gate passing 95% is not a gate), and a few full reasons per route before arming the schedule.
+
+## D. Growth thesis: numbers first, judgement second
+
+Goal: a monthly-refreshed shortlist of fast growers that turn growth into cash, without overpaying.
+
+1. **Memories**: the user's beliefs as firm memories (holding period, what they pay for, what they avoid).
+2. **Universe**: `US` rule with a large-cap floor; a growth floor set loose (a stated 20% as a universe cut at 15%).
+3. **Score**: *Quality of growth*: forward growth, gross margin, free cash flow after stock-based pay, return on new capital, sales efficiency; ranked against the universe's own rule (`peers: {market, where}`), so each weight means what it says among growers. A separate *Entry price* composite of multiples against the industry, read beside it, not folded in.
+4. **Second track** for banks and lenders, where gross margin means nothing: growth and return on equity, its own screen.
+5. **Questions**: "Growth runway" and "Competitive barriers" asked of all sourced names (`levels`); "Cash conversion of growth", "Valuation risk" (builds on runway) and "Accounting red flags" only of names that clear both. Make sure the barriers rubric credits both owned infrastructure and holding asset-light advantages, or one kind piles onto the middle level.
+6. **Decision screen**: ranked by a conviction composite (runway and barriers 3, the rest 1), "Accounting red flags" `exclude` its worst level.
+7. **Lesson**: the numbers alone punish heavy reinvestment (margin and cash flow fall while building); a judged barriers question restores what the figures miss. Expect it, and tune the rubric on known names before the wide run.
+
+## E. Numbers only
+
+A quantitative process needs no questions: universe → composites → screens, read with `read_screen` on demand or in a workflow of `read_screen` steps. It costs nothing to run. Offer it when the user's thesis is all measurable, and add a question only where judgement adds what no figure holds.
+
 ## When to use the strategy builder instead
 
-`build_strategy` fits pattern A-like asks described as a thesis in words, with one score, a gate or two, and a few deep questions. It does not fit pattern B (fixed list, per-company memories), funnels whose tracks use different scores, asks that already name every part, or a cadence above the plan's screen runs a month: build those by hand.
+`build_strategy` fits pattern A-like asks described as a thesis in words, with one score, a gate or two, and a few deep questions. It does not fit pattern B (fixed list, per-company memories), C (tracks with different scores), asks that already name every part, or a cadence above the plan's screen runs a month: build those by hand.
