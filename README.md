@@ -39,7 +39,7 @@ Another environment: Codex does not expand variables in a plugin's MCP config, s
 codex mcp add pointset --url <mcp-url> --bearer-token-env-var POINTSET_API_KEY
 ```
 
-Without the plugin, connect the MCP server alone: `codex mcp add pointset --url https://app.pointset.tech/api/v1/blocks/mcp` signs in through your browser (it saves and runs if you turn on **Can save** and **Can run** on the sign-in page), and adding `--bearer-token-env-var POINTSET_API_KEY` uses a key instead. The one-prompt setup for any agent is at [developers.pointset.tech/setup.md](https://developers.pointset.tech/setup.md).
+Without the plugin, connect the MCP server alone: `codex mcp add pointset --url https://app.pointset.tech/api/v1/blocks/mcp` signs in through your browser (the sign-in page shows **Can save** and **Can run** on by default, so allowing as shown lets it save and start runs that spend credits; turn either off there to keep it read-only), and adding `--bearer-token-env-var POINTSET_API_KEY` uses a key instead. The one-prompt setup for any agent is at [developers.pointset.tech/setup.md](https://developers.pointset.tech/setup.md).
 
 ## Set your key
 
@@ -84,7 +84,7 @@ Another shape it handles: a weekly check of ~20 holdings (US and B3 mixed) again
 
 ## The skill in the Claude app
 
-`dist/pointset-build-strategy.zip` is the same skill packaged for the Claude app (Settings → Capabilities → Skills → upload). The zip holds the `build-strategy/` folder with `SKILL.md` and its reference files. Use it with the PointSet connector, which saves and runs when you turn on **Can save** and **Can run** on its sign-in page.
+`dist/pointset-build-strategy.zip` is the same skill packaged for the Claude app (Settings → Capabilities → Skills → upload). The zip holds the `build-strategy/` folder with `SKILL.md` and its reference files. Use it with the PointSet connector, which saves and runs unless you turn off **Can save** or **Can run** on its sign-in page, where both are on by default.
 
 Rebuild it after editing the skill:
 
